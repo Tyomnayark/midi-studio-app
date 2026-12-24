@@ -6,7 +6,7 @@ import android.media.midi.MidiDeviceInfo
 import android.media.midi.MidiReceiver
 import android.util.Log
 import androidx.lifecycle.ViewModel
-import com.example.feature_record.models.SettingsState
+import com.tyom.feature_record.models.SettingsState
 import com.tyom.core_utils.BuildConfig
 import com.tyom.core_utils.constants.BuildTypeConstants.DEBUG_TYPE
 import com.tyom.core_utils.extensions.launchOnDefault

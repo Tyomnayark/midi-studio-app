@@ -6,7 +6,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.example.feature_record.ui.RecordPage
+import com.tyom.feature_record.ui.RecordPage
 import com.tyom.feature_library.ui.LibraryPage
 import com.tyom.feature_library.ui.LibraryViewModel
 import com.tyom.feature_main.models.Routes.LIBRARY_ROUTE

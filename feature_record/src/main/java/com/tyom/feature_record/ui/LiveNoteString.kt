@@ -1,4 +1,4 @@
-package com.example.feature_record.ui
+package com.tyom.feature_record.ui
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -35,7 +35,7 @@ import com.tyom.domain.models.Note
 import kotlin.math.absoluteValue
 import kotlin.math.roundToInt
 
-@SuppressLint("UseCompatLoadingForDrawables")
+@SuppressLint("UseCompatLoadingForDrawables", "LocalContextGetResourceValueCall")
 @Composable
 fun LiveNoteString(
     modifier: Modifier = Modifier,

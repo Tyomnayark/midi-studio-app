@@ -1,4 +1,4 @@
-package com.example.feature_record.ui
+package com.tyom.feature_record.ui
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateDpAsState
@@ -43,7 +43,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.example.feature_record.models.SettingsState
+import com.tyom.feature_record.models.SettingsState
 import com.tyom.core_ui.R
 import com.tyom.core_ui.extensions.FigmaLargePreview
 import com.tyom.core_ui.extensions.IfTrue

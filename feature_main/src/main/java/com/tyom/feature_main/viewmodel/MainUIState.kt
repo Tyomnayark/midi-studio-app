@@ -2,7 +2,7 @@ package com.tyom.feature_main.viewmodel
 
 import android.bluetooth.BluetoothDevice
 import android.media.midi.MidiDeviceInfo
-import com.example.feature_record.models.SettingsState
+import com.tyom.feature_record.models.SettingsState
 import com.tyom.core_ui.models.PianoConfiguration
 import com.tyom.domain.models.Note
 import com.tyom.feature_main.models.BottomNavigationItem

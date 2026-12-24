@@ -34,7 +34,7 @@ fun gowunBatangRegularTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -59,7 +59,7 @@ fun gowunBatangBoldTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -84,7 +84,7 @@ fun handjetLightTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -109,7 +109,7 @@ fun handjetMediumTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -134,7 +134,7 @@ fun handjetRegularTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -159,7 +159,7 @@ fun nunitoSansCondensedExtraBoldTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -184,7 +184,7 @@ fun nunitoSansCondensedExtraBoldItalicTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -209,7 +209,7 @@ fun nunitoSansCondensedExtraLightTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -234,7 +234,7 @@ fun nunitoSansCondensedExtraLightItalicTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -259,7 +259,7 @@ fun nunitoSansCondensedMediumTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -284,7 +284,7 @@ fun nunitoSansCondensedMediumItalicTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -309,7 +309,7 @@ fun playfairDisplayBoldTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -335,7 +335,7 @@ fun playfairDisplayBoldItalicTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -361,7 +361,7 @@ fun playfairDisplayRegularTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -386,7 +386,7 @@ fun playfairDisplayItalicTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -411,7 +411,7 @@ fun playwriteDegrundRegularTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -436,7 +436,7 @@ fun playwriteDegrundThinTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -461,7 +461,7 @@ fun ralewayBlackTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -486,7 +486,7 @@ fun ralewayBlackItalicTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -511,7 +511,7 @@ fun ralewayExtraLightTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -536,7 +536,7 @@ fun ralewayExtraLightItalicTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -561,7 +561,7 @@ fun ralewayMediumTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -586,7 +586,7 @@ fun ralewayMediumItalicTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -611,7 +611,7 @@ fun ralewayThinTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -636,7 +636,7 @@ fun ralewayThinItalicTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }
@@ -661,7 +661,7 @@ fun satisfyRegularTextStyle(
         letterSpacing = letterSpacing,
         lineHeight = lineHeight,
         textDecoration = textDecoration,
-        textAlign = textAlign,
+        textAlign = textAlign ?: TextAlign.Unspecified,
         shadow = textShadow
     )
 }

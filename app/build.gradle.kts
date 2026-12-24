@@ -1,6 +1,11 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
+    alias(libs.plugins.jetbrains.kotlin.compose.compiler)
     alias(libs.plugins.dagger.hilt)
     alias(libs.plugins.jetbrains.kotlin.kapt)
     alias(libs.plugins.realm)
@@ -8,24 +13,34 @@ plugins {
 val debug = "debug"
 val release = "release"
 
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties()
+val hasReleaseKeystore = keystorePropertiesFile.exists()
+if (hasReleaseKeystore) {
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+}
+
 android {
 
     namespace = "com.tyom.notestudio"
-    compileSdk = 34
+    compileSdk = 37
+    compileSdkMinor = 2
 
     signingConfigs {
-        register("for_release") {
-            keyAlias = project.findProperty("KEY_ALIAS") as String
-            keyPassword = project.findProperty("KEY_PASSWORD") as String
-            storeFile = file(project.findProperty("STORE_FILE") as String)
-            storePassword = project.findProperty("STORE_PASSWORD") as String
+        if (hasReleaseKeystore) {
+            register("for_release") {
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+            }
         }
     }
 
     defaultConfig {
         applicationId = "com.tyom.notestudio"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 37
         versionCode = 2
         versionName = "1.1"
 
@@ -37,9 +52,7 @@ android {
     }
     buildFeatures {
         compose = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.1"
+        buildConfig = true
     }
     buildTypes {
         release {
@@ -49,7 +62,9 @@ android {
 //            postprocessing.isOptimizeCode = true
             proguardFiles("proguard-rules.pro")
             buildConfigField("String", "TYPE", "\"${release}\"")
-            signingConfig = signingConfigs.getByName("for_release")
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.getByName("for_release")
+            }
         }
         debug {
 
@@ -62,11 +77,16 @@ android {
         }
     }
     compileOptions {
+        // Realm's Gradle plugin hardcodes the Kotlin compiler's jvmTarget to 1.8
+        // (https://github.com/realm/realm-kotlin/issues/887), so Java target here
+        // must match or compileDebugKotlin/compileDebugJavaWithJavac disagree.
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
     }
-    kotlinOptions {
-        jvmTarget = "1.8"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_1_8)
+        }
     }
     packaging {
         resources {
