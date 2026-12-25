@@ -18,6 +18,8 @@
     <string name="connected">Подключено</string>
     <string name="not_connected">Подключить</string>
     <string name="auto_connect">Подключать автоматически</string>
+    <string name="bluetooth_permission_required_hint">Нужны разрешения на Bluetooth и геолокацию. Включите их в настройках приложения.</string>
+    <string name="bluetooth_disabled_hint">Включите Bluetooth, чтобы найти устройства.</string>
 
     <!--    Library screen-->
     <string name="click_to_change_font_style">Выбрать шрифт</string>

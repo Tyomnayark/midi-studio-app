@@ -24,6 +24,7 @@ data class SettingsState(
 
     val selectedBluetoothInstrument: Instrument? = null,
     val bluetoothInstruments: List<Instrument> = emptyList(),
+    @StringRes val bluetoothHintMessage: Int? = null,
 
     val selectedMidiInstrument: Instrument? = null,
     val midiInstruments: List<Instrument> = emptyList()

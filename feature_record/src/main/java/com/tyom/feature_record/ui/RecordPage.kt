@@ -254,6 +254,15 @@ fun RecordPage(
                         }
                     }
 
+                    settingsState.bluetoothHintMessage?.let { hintMessage ->
+                        Text(
+                            text = stringResource(hintMessage),
+                            style = ralewayExtraLightTextStyle(size = dimensionResource(R.dimen._13sp)),
+                            color = GrayLight,
+                            modifier = Modifier.padding(top = dimensionResource(R.dimen._7dp))
+                        )
+                    }
+
                     Box(
                         modifier = Modifier
                             .height(heightBluetooth),

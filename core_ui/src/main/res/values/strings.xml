@@ -17,6 +17,8 @@
     <string name="connected">Connected</string>
     <string name="not_connected">Connect</string>
     <string name="auto_connect">AutoConnect</string>
+    <string name="bluetooth_permission_required_hint">Bluetooth and location permissions are required. Enable them in app settings.</string>
+    <string name="bluetooth_disabled_hint">Turn on Bluetooth to scan for devices.</string>
 
     <!--    Library screen-->
     <string name="click_to_change_font_style">Click to change title font style</string>

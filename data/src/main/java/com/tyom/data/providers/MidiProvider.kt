@@ -20,7 +20,11 @@ import android.util.Log
 import com.tyom.core_utils.BuildConfig
 import com.tyom.core_utils.constants.BuildTypeConstants.DEBUG_TYPE
 import com.tyom.core_utils.extensions.isNotNull
+import com.tyom.domain.models.MidiNoteEvent
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import java.nio.ByteBuffer
 import javax.inject.Singleton
 import kotlin.coroutines.resume
@@ -40,6 +44,32 @@ class MidiProvider(
     private val NOTE_OFF_MESSAGE = 0x80
     private val ZERO_VELOCITY = 0
     private val ZERO_TIMESTAMP = 0
+    private val EVENTS_BUFFER_CAPACITY = 64
+
+    private val noteEvents = MutableSharedFlow<MidiNoteEvent>(extraBufferCapacity = EVENTS_BUFFER_CAPACITY)
+
+    fun observeNoteEvents(): Flow<MidiNoteEvent> = noteEvents.asSharedFlow()
+
+    private val midiReceiver = object : MidiReceiver() {
+        override fun onSend(msg: ByteArray, offset: Int, count: Int, timestamp: Long) {
+            val status = msg[0].toInt() and 0xFF
+            val velocity = msg[1].toInt() and 0xFF
+            val note = msg[2].toInt() and 0xFF
+
+            if (BuildConfig.BUILD_TYPE == DEBUG_TYPE) {
+                Log.d(
+                    "MidiProvider",
+                    "MIDI message: Status=$status, Note=$note, Velocity=$velocity"
+                )
+                Log.d(
+                    "MidiProvider",
+                    "MIDI message: msg=$msg, offset=$offset, count=$count, timestamp=$timestamp"
+                )
+            }
+
+            noteEvents.tryEmit(MidiNoteEvent(status = status, note = note, velocity = velocity, timestamp = timestamp))
+        }
+    }
 
     private val midiManager: MidiManager? by lazy {
         context.getSystemService(Context.MIDI_SERVICE) as MidiManager
@@ -50,6 +80,8 @@ class MidiProvider(
             context.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager
         bluetoothManager.adapter
     }
+
+    fun isBluetoothEnabled(): Boolean = bluetoothAdapter?.isEnabled == true
 
     @SuppressLint("MissingPermission")
     suspend fun scanBluetoothInstruments(): List<BluetoothDevice?> =
@@ -115,9 +147,17 @@ class MidiProvider(
         continuation.resume(devices)
     }
 
-    suspend fun connectBluetoothDevice(device: BluetoothDevice, midiReceiver: MidiReceiver) =
+    suspend fun connectBluetoothDevice(device: BluetoothDevice) =
         suspendCoroutine { continuation ->
-            midiManager?.run {
+            val manager = midiManager
+            if (manager == null) {
+                if (BuildConfig.BUILD_TYPE == DEBUG_TYPE) {
+                    Log.e("MidiProvider", "connectBluetoothDevice: MidiManager unavailable")
+                }
+                continuation.resume(false)
+                return@suspendCoroutine
+            }
+            manager.run {
                 val deviceOpenedListener = MidiManager.OnDeviceOpenedListener { midiDevice ->
                     if (BuildConfig.BUILD_TYPE == DEBUG_TYPE) {
                         Log.d("MidiProvider", "connectBluetoothDevice: ${midiDevice.info}")
@@ -139,9 +179,17 @@ class MidiProvider(
             }
         }
 
-    suspend fun connectMidiDevice(midiDeviceInfo: MidiDeviceInfo, midiReceiver: MidiReceiver) =
+    suspend fun connectMidiDevice(midiDeviceInfo: MidiDeviceInfo) =
         suspendCoroutine { continuation ->
-            midiManager?.run {
+            val manager = midiManager
+            if (manager == null) {
+                if (BuildConfig.BUILD_TYPE == DEBUG_TYPE) {
+                    Log.e("MidiProvider", "connectMidiDevice: MidiManager unavailable")
+                }
+                continuation.resume(false)
+                return@suspendCoroutine
+            }
+            manager.run {
                 val deviceOpenedListener = MidiManager.OnDeviceOpenedListener { midiDevice ->
                     if (BuildConfig.BUILD_TYPE == DEBUG_TYPE) {
                         Log.d("MidiProvider", "connectMidiDevice: ${midiDevice.info}")
